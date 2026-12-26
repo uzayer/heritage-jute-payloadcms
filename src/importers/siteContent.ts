@@ -320,6 +320,7 @@ export async function importMarketingSite(payload: Payload, options: ImportOptio
       website: site.web,
       whatsappUrl: site.whatsapp_url,
     },
+    overrideAccess: true,
   })
 
   // SQLite takes one write transaction at a time, so dropdown-link thumbnails are
@@ -358,12 +359,14 @@ export async function importMarketingSite(payload: Payload, options: ImportOptio
       })),
       navItems,
     },
+    overrideAccess: true,
   })
 
   await payload.updateGlobal({
     slug: 'footer',
     context: { disableRevalidate: true },
     data: { columns: footer.columns, credentials: componentCopy.footerCredentials },
+    overrideAccess: true,
   })
 
   // SQLite takes one write transaction at a time, so Media Assets are uploaded in
@@ -536,6 +539,7 @@ export async function importMarketingSite(payload: Payload, options: ImportOptio
       limit: 1,
       pagination: false,
       where: { pageType: { equals: page.pageType } },
+      overrideAccess: true,
     })
 
     imported.push(
@@ -545,11 +549,13 @@ export async function importMarketingSite(payload: Payload, options: ImportOptio
             context: { disableRevalidate: true },
             data,
             id: existing.docs[0].id,
+            overrideAccess: true,
           })
         : await payload.create({
             collection: 'pages',
             context: { disableRevalidate: true },
             data,
+            overrideAccess: true,
           }),
     )
   }

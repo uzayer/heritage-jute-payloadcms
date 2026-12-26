@@ -1,6 +1,4 @@
 import type { CollectionConfig } from 'payload'
-import { slugField } from 'payload'
-
 import { anyone } from '../../access/anyone'
 import { authenticated } from '../../access/authenticated'
 import {
@@ -17,7 +15,7 @@ import {
  * The slug doubles as the section anchor on `/products` (`/products#raw-materials`),
  * which the header navigation links to — so renaming a slug breaks those links.
  */
-export const ProductCategories: CollectionConfig<'product-categories'> = {
+export const ProductCategories: CollectionConfig = {
   slug: 'product-categories',
   access: {
     create: authenticated,
@@ -60,10 +58,16 @@ export const ProductCategories: CollectionConfig<'product-categories'> = {
         step: 1,
       },
     },
-    slugField({ useAsSlug: 'title' }),
+    {
+      name: 'slug',
+      type: 'slug',
+      useAsSlug: 'title',
+    },
   ],
   hooks: {
     afterChange: [revalidateProductCategory],
     afterDelete: [revalidateProductCategoryDelete],
   },
+  versions: false,
+  authorship: false,
 }

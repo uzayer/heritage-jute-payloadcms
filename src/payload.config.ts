@@ -6,6 +6,7 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
+import { Folders } from './collections/Folders'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -18,6 +19,7 @@ import { Company } from './Company/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { sharpTransformer } from '@payloadcms/transformer-sharp'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -99,11 +101,78 @@ export default buildConfig({
     },
     transactionOptions: {},
   }),
-  collections: [Pages, Posts, Products, ProductCategories, Media, Categories, Users],
+  collections: [Pages, Posts, Products, ProductCategories, Media, Categories, Users, Folders],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer, Company],
-  plugins: [
-    ...plugins,
+  plugins: [...plugins],
+  secret: process.env.PAYLOAD_SECRET,
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  jobs: {
+    access: {
+      run: ({ req }: { req: PayloadRequest }): boolean => {
+        // Allow logged in users to execute this endpoint (default)
+        if (req.user) return true
+
+        const secret = process.env.CRON_SECRET
+        if (!secret) return false
+
+        // If there is no logged in user, then check
+        // for the Vercel Cron secret to be present as an
+        // Authorization header:
+        const authHeader = req.headers.get('authorization')
+        return authHeader === `Bearer ${secret}`
+      },
+    },
+    tasks: [],
+  },
+  upload: {
+    transformers: [
+      sharpTransformer({
+        sharp,
+        collections: {
+          media: {
+            variants: [
+              {
+                name: 'thumbnail',
+                width: 300,
+              },
+              {
+                name: 'square',
+                width: 500,
+                height: 500,
+              },
+              {
+                name: 'small',
+                width: 600,
+              },
+              {
+                name: 'medium',
+                width: 900,
+              },
+              {
+                name: 'large',
+                width: 1400,
+              },
+              {
+                name: 'xlarge',
+                width: 1920,
+              },
+              {
+                name: 'og',
+                width: 1200,
+                height: 630,
+                crop: 'center',
+              },
+            ],
+            focalPoint: true,
+          },
+        },
+      }),
+    ],
+  },
+  storage: [
     s3Storage({
       enabled: hasR2Configuration,
       collections: {
@@ -127,27 +196,4 @@ export default buildConfig({
       },
     }),
   ],
-  secret: process.env.PAYLOAD_SECRET,
-  sharp,
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
-  jobs: {
-    access: {
-      run: ({ req }: { req: PayloadRequest }): boolean => {
-        // Allow logged in users to execute this endpoint (default)
-        if (req.user) return true
-
-        const secret = process.env.CRON_SECRET
-        if (!secret) return false
-
-        // If there is no logged in user, then check
-        // for the Vercel Cron secret to be present as an
-        // Authorization header:
-        const authHeader = req.headers.get('authorization')
-        return authHeader === `Bearer ${secret}`
-      },
-    },
-    tasks: [],
-  },
 })

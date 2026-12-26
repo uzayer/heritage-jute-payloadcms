@@ -83,6 +83,7 @@ export async function importJuteRope(payload: Payload) {
     limit: 1,
     pagination: false,
     where: { filename: { equals: juteRopeImage.filename } },
+    overrideAccess: true,
   })
 
   const media =
@@ -97,6 +98,7 @@ export async function importJuteRope(payload: Payload) {
         name: juteRopeImage.filename,
         size: onePixelPng.byteLength,
       },
+      overrideAccess: true,
     }))
 
   const existingProduct = await payload.find({
@@ -104,6 +106,7 @@ export async function importJuteRope(payload: Payload) {
     limit: 1,
     pagination: false,
     where: { slug: { equals: juteRope.slug } },
+    overrideAccess: true,
   })
 
   const categories = await importProductCategories(payload)
@@ -120,10 +123,16 @@ export async function importJuteRope(payload: Payload) {
       context: { disableRevalidate: true },
       id: product.id,
       data,
+      overrideAccess: true,
     })
   }
 
-  return payload.create({ collection: 'products', context: { disableRevalidate: true }, data })
+  return payload.create({
+    collection: 'products',
+    context: { disableRevalidate: true },
+    data,
+    overrideAccess: true,
+  })
 }
 
 async function runImport(): Promise<void> {

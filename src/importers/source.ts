@@ -105,6 +105,7 @@ export const upsertMediaAsset = async (
     limit: 1,
     pagination: false,
     where: { filename: { equals: file.name } },
+    overrideAccess: true,
   })
 
   if (existing.docs[0]) {
@@ -114,6 +115,7 @@ export const upsertMediaAsset = async (
         context: { disableRevalidate: true },
         data: { alt },
         id: existing.docs[0].id,
+        overrideAccess: true,
       })
     }
 
@@ -125,6 +127,7 @@ export const upsertMediaAsset = async (
     context: { disableRevalidate: true },
     data: { alt },
     file,
+    overrideAccess: true,
   })
 
   return created.id

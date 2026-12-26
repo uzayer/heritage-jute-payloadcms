@@ -93,6 +93,8 @@ const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
 
   const result = await payload.find({
     collection: 'posts',
+    // Related posts need their own images and categories populated.
+    depth: 2,
     draft,
     limit: 1,
     overrideAccess: draft,

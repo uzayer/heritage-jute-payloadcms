@@ -1,7 +1,7 @@
 import { Banner } from '@payloadcms/ui/elements/Banner'
 import React from 'react'
 
-import './index.scss'
+import './index.css'
 
 const baseClass = 'before-dashboard'
 

@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronRight, MessageCircleMore } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 
 import type { Page } from '@/payload-types'
@@ -284,9 +285,9 @@ export const HomeFaqs: React.FC<{ faqs: Home['faqs'] }> = ({ faqs }) => (
             <Reveal delay={0.05}>
               <p className="mt-6 px-2 text-muted-foreground sm:px-8">
                 Have a different question?{' '}
-                <a className={cn(buttonVariants({ variant: 'link' }))} href="/contact">
+                <Link className={cn(buttonVariants({ variant: 'link' }))} href="/contact">
                   <span>Send us an inquiry</span>
-                </a>
+                </Link>
               </p>
             </Reveal>
           </div>

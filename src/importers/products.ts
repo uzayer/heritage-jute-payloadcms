@@ -157,6 +157,7 @@ export async function importProductCatalogue(payload: Payload, options: ImportOp
       limit: 1,
       pagination: false,
       where: { slug: { equals: slug } },
+      overrideAccess: true,
     })
     const product = existingProduct.docs[0]
 
@@ -167,11 +168,13 @@ export async function importProductCatalogue(payload: Payload, options: ImportOp
             context: { disableRevalidate: true },
             data,
             id: product.id,
+            overrideAccess: true,
           })
         : await payload.create({
             collection: 'products',
             context: { disableRevalidate: true },
             data,
+            overrideAccess: true,
           }),
     )
   }

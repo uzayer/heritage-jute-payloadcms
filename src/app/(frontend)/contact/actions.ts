@@ -30,11 +30,19 @@ export async function submitContactInquiry(raw: unknown) {
   const fromEmail = process.env.RESEND_FROM_EMAIL
   if (!apiKey || !fromEmail) throw new Error('Contact form is not configured')
 
-  const { fullName, email, company, productOfInterest, preferredIncoterm, portOfDestination, country, message } =
-    parsed.data
+  const {
+    fullName,
+    email,
+    company,
+    productOfInterest,
+    preferredIncoterm,
+    portOfDestination,
+    country,
+    message,
+  } = parsed.data
 
   const payload = await getPayload({ config })
-  const { email: toEmail } = await payload.findGlobal({ slug: 'company' })
+  const { email: toEmail } = await payload.findGlobal({ slug: 'company', overrideAccess: true })
 
   const details = [
     message,

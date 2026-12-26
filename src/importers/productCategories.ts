@@ -21,10 +21,7 @@ export async function importProductCategories(
   options: { sourceDirectory?: string } = {},
 ) {
   const sourceDirectory = resolveSourceDirectory(options.sourceDirectory)
-  const sources = await readDataFile<CategorySource[]>(
-    sourceDirectory,
-    'src/data/categories.json',
-  )
+  const sources = await readDataFile<CategorySource[]>(sourceDirectory, 'src/data/categories.json')
 
   const categories: ProductCategory[] = []
 
@@ -40,6 +37,7 @@ export async function importProductCategories(
       limit: 1,
       pagination: false,
       where: { slug: { equals: source.id } },
+      overrideAccess: true,
     })
     const category = existing.docs[0]
 
@@ -50,11 +48,13 @@ export async function importProductCategories(
             context: { disableRevalidate: true },
             data,
             id: category.id,
+            overrideAccess: true,
           })
         : await payload.create({
             collection: 'product-categories',
             context: { disableRevalidate: true },
             data,
+            overrideAccess: true,
           }),
     )
   }

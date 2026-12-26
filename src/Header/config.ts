@@ -74,4 +74,6 @@ export const Header: GlobalConfig = {
     { name: 'ctaUrl', type: 'text', required: true },
   ],
   hooks: { afterChange: [revalidateHeader] },
+  versions: false,
+  authorship: false,
 }
