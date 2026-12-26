@@ -17,6 +17,7 @@ import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { Company } from './Company/config'
 import { plugins } from './plugins'
+import { connectAgentPath } from './components/admin/ConnectAgent/path'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
@@ -55,6 +56,15 @@ export default buildConfig({
       graphics: {
         Icon: '@/components/admin/Graphics#Icon',
         Logo: '@/components/admin/Graphics#Logo',
+      },
+      afterNavLinks: ['@/components/admin/ConnectAgent/NavLink#ConnectAgentNavLink'],
+      views: {
+        connectAgent: {
+          Component: '@/components/admin/ConnectAgent#ConnectAgentView',
+          exact: true,
+          meta: { title: 'Connect to your agent' },
+          path: connectAgentPath,
+        },
       },
     },
     meta: {

@@ -18,3 +18,11 @@
 .dashboard .before-dashboard a:hover {
   opacity: 0.85;
 }
+
+.dashboard .before-dashboard__agent {
+  margin: 10px 0 0;
+}
+
+.dashboard .before-dashboard__agent a {
+  text-decoration: underline;
+}

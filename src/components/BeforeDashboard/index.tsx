@@ -1,11 +1,17 @@
+import type { ServerProps } from 'payload'
+
+import { Link } from '@payloadcms/ui'
 import { Banner } from '@payloadcms/ui/elements/Banner'
+import { formatAdminURL } from 'payload/shared'
 import React from 'react'
+
+import { connectAgentPath } from '../admin/ConnectAgent/path'
 
 import './index.css'
 
 const baseClass = 'before-dashboard'
 
-const BeforeDashboard: React.FC = () => {
+const BeforeDashboard: React.FC<ServerProps> = ({ payload }) => {
   return (
     <div className={baseClass}>
       <Banner className={`${baseClass}__banner`} type="success">
@@ -27,6 +33,17 @@ const BeforeDashboard: React.FC = () => {
         </li>
       </ul>
       Save a draft to review a change privately, then publish when it is ready.
+      <p className={`${baseClass}__agent`}>
+        Prefer to ask an AI agent to make the edits?{' '}
+        <Link
+          href={formatAdminURL({
+            adminRoute: payload.config.routes.admin,
+            path: connectAgentPath,
+          })}
+        >
+          Connect to your agent
+        </Link>
+      </p>
     </div>
   )
 }
