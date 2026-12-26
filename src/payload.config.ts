@@ -62,7 +62,7 @@ export default buildConfig({
         connectAgent: {
           Component: '@/components/admin/ConnectAgent#ConnectAgentView',
           exact: true,
-          meta: { title: 'Connect to your agent' },
+          meta: { title: 'Connect your agent' },
           path: connectAgentPath,
         },
       },

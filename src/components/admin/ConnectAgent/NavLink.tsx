@@ -21,7 +21,7 @@ export const ConnectAgentNavLink: React.FC = () => {
         href={href}
         prefetch={false}
       >
-        <span className="nav__link-label">Connect to your agent</span>
+        <span className="nav__link-label">Connect your agent</span>
       </Link>
     </div>
   )

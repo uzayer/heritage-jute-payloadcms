@@ -2,6 +2,7 @@ import type { ServerProps } from 'payload'
 
 import { Link } from '@payloadcms/ui'
 import { Banner } from '@payloadcms/ui/elements/Banner'
+import { Bot } from 'lucide-react'
 import { formatAdminURL } from 'payload/shared'
 import React from 'react'
 
@@ -33,17 +34,21 @@ const BeforeDashboard: React.FC<ServerProps> = ({ payload }) => {
         </li>
       </ul>
       Save a draft to review a change privately, then publish when it is ready.
-      <p className={`${baseClass}__agent`}>
-        Prefer to ask an AI agent to make the edits?{' '}
+      <section className={`card ${baseClass}__agent`}>
+        <Bot aria-hidden size={24} />
+        <div>
+          <h2>Edit by asking your AI agent</h2>
+          <p>“Check our home page for typos, and show me the fixes before you save them.”</p>
+        </div>
         <Link
           href={formatAdminURL({
             adminRoute: payload.config.routes.admin,
             path: connectAgentPath,
           })}
         >
-          Connect to your agent
+          Connect your agent
         </Link>
-      </p>
+      </section>
     </div>
   )
 }
